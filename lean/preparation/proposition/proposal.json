@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the number of $(n+1)\\times 2$ arrays with entries in $\\{0,1,\\ldots,6\\}$",
+      "id": "indexed-array-domain",
+      "lean_fragment": "let a : ℕ → ℤ := fun n =>\n    Int.ofNat (Nat.card { A : Fin (n + 1) → Fin 2 → Fin 7 //",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the absolute difference between the two diagonal sums in every contiguous $2\\times 2$ block is $7$.",
+      "id": "adjacent-diagonal-condition",
+      "lean_fragment": "∀ i : Fin n,\n        Int.natAbs\n          ((Int.ofNat (A i.castSucc 0).val + Int.ofNat (A i.succ 1).val) -\n            (Int.ofNat (A i.castSucc 1).val + Int.ofNat (A i.succ 0).val)) = 7",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each array is counted with its given row and column indices.",
+      "id": "indexed-count",
+      "lean_fragment": "Nat.card { A : Fin (n + 1) → Fin 2 → Fin 7 //",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence is an equality in $\\mathbb{Z}$.",
+      "id": "integer-equality",
+      "lean_fragment": "let a : ℕ → ℤ := fun n =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the recurrence\n$$\na(n)=28a(n-2)-252a(n-4)+720a(n-6)\n$$\nhold for every integer $n\\ge 7$?",
+      "id": "first-column-recurrence",
+      "lean_fragment": "∀ n : ℕ, 7 ≤ n →\n    a n = 28 * a (n - 2) - 252 * a (n - 4) + 720 * a (n - 6)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f2d8e4b61f0da4347b78f0b4e94f1363b5cd5a5",
+  "reading": {
+    "en": {
+      "contribution": "The proposition makes the first-column recurrence a precise question about indexed two-column arrays and specifies the earliest index at which all three lagged counts are defined.",
+      "credit": "R. H. Hardin proposed the empirical first-column recurrence in his OEIS entry A235319. The entry carries a January 2014 author date.",
+      "motivation": "The first column of the OEIS table counts arrays with two columns and a prescribed absolute difference between diagonal sums in every adjacent square. Hardin recorded an empirical recurrence for those counts.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the number of $(n+1)\\times 2$ arrays with entries in $\\{0,1,\\ldots,6\\}$ such that the absolute difference between the two diagonal sums in every contiguous $2\\times 2$ block is $7$.\n\nDoes the recurrence\n$$\na(n)=28a(n-2)-252a(n-4)+720a(n-6)\n$$\nhold for every integer $n\\ge 7$?",
+      "title": "Hardin’s sixth-order recurrence conjecture for the first column of OEIS A235319"
+    },
+    "zh": {
+      "contribution": "将首列经验递推表述为关于带行列下标的两列数组计数的明确命题，并给出三个滞后项都有定义的最小递推下标。",
+      "credit": "首列经验递推由 R. H. Hardin 在整数数列在线百科全书条目 A235319 中提出。该条目的作者栏署期为二零一四年一月。",
+      "motivation": "整数数列在线百科全书的这张数表用首列记录两列数组的计数。每个相邻方块的两条对角线元素和之差的绝对值固定，哈丁据此记下了首列计数的经验递推。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $(n+1)\\times 2$ 数组的个数。数组元素取自 $\\{0,1,\\ldots,6\\}$，每个连续的 $2\\times 2$ 子块的两条对角线元素和之差的绝对值均为 $7$。\n\n问对每个整数 $n\\ge 7$，下列递推式是否成立？\n$$\na(n)=28a(n-2)-252a(n-4)+720a(n-6)\n$$",
+      "title": "哈丁关于 OEIS A235319 首列的六阶递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-204650-2BD7-HardinA235319FirstColumnRecurrence",
+  "review_scope": {
+    "boundary_cases": "The source table starts at one. The first target index is seven, so the smallest lagged index is one and each subtraction of a lag on the natural index is exact.",
+    "correspondence": {
+      "conclusion": "The signed integer equality uses the second, fourth, and sixth backward shifts with coefficients twenty-eight, negative two hundred fifty-two, and seven hundred twenty.",
+      "correspondence": "The first column of the source table fixes its column index to one, giving exactly two columns in the source array definition and the Lean function domain.",
+      "definitions": "An array assigns an entry from zero through six to each row and column position. Its count uses the absolute diagonal-sum condition on every adjacent-row block.",
+      "hypotheses": "The definition applies at each positive row index. The recurrence is asked at every index at least seven so all three lagged arguments are positive.",
+      "reviewer": "site-review-fyBb8A6mUBq9XLTtXDuCVTT0ID0mJ8CDT__AKMIZOBY",
+      "scope": "The registered proposition asks whether the separate empirical first-column identity holds universally. The eighteenth-order identities for all rows and columns have their own source statement.",
+      "source_statement": "Hardin gives the sixth-order recurrence as the first-column entry under the empirical formula heading in OEIS A235319."
+    },
+    "dependencies": "The proposition builds the count directly from functions on finite index sets, the local condition, and integer arithmetic supplied by Mathlib.",
+    "domains": "Lean indexes rows, columns, entries and adjacent row pairs by finite types and casts the finite count to the integers for the signed recurrence.",
+    "nonvacuity": "The bound admits the index seven, and the source table displays positive counts starting at one, with one hundred twelve arrays at its first index.",
+    "preparer": "site-publication-4f2d8e4b61f0da4347b78f0b4e94f1363b5cd5a5",
+    "reviewer": "site-review-fyBb8A6mUBq9XLTtXDuCVTT0ID0mJ8CDT__AKMIZOBY",
+    "source_sha256": "cfe92fef5814b24561cb44269fda4d19c06619ecabd76a61ed88ec8d66d79d6c",
+    "target_digest": "3e58c31d4818db1c61ff1afaf0edbbd8cc4adc45bf9e30bd95077868cc7c1436"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A235319, first-column entry in the Formula section. The entry name specifies the arrays and the Offset section gives the indexing.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin recorded the empirical first-column recurrence in the On-Line Encyclopedia of Integer Sequences.",
+    "revision": "4f2d8e4b61f0da4347b78f0b4e94f1363b5cd5a5",
+    "sha256": "cfe92fef5814b24561cb44269fda4d19c06619ecabd76a61ed88ec8d66d79d6c"
+  },
+  "source_digest": "cfe92fef5814b24561cb44269fda4d19c06619ecabd76a61ed88ec8d66d79d6c",
+  "sources": {
+    "README.md": {
+      "sha256": "cfe92fef5814b24561cb44269fda4d19c06619ecabd76a61ed88ec8d66d79d6c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let a : ℕ → ℤ := fun n =>\n    Int.ofNat (Nat.card { A : Fin (n + 1) → Fin 2 → Fin 7 //\n      ∀ i : Fin n,\n        Int.natAbs\n          ((Int.ofNat (A i.castSucc 0).val + Int.ofNat (A i.succ 1).val) -\n            (Int.ofNat (A i.castSucc 1).val + Int.ofNat (A i.succ 0).val)) = 7 })\n  ∀ n : ℕ, 7 ≤ n →\n    a n = 28 * a (n - 2) - 252 * a (n - 4) + 720 * a (n - 6)\n",
+    "state": "preparing",
+    "target_digest": "3e58c31d4818db1c61ff1afaf0edbbd8cc4adc45bf9e30bd95077868cc7c1436"
+  },
+  "target_id": "proposition"
+}

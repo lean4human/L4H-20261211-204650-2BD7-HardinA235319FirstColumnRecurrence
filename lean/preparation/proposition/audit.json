@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the source index one the array has two rows and two columns. The smallest index used in the recurrence is one, which occurs in the last lag at index seven.",
+      "clause": "indexed-array-domain",
+      "conclusion": "Taking the cardinality of the legal subtype and casting it to the integers gives the numerical count used on both sides of the recurrence.",
+      "definitions": "The first table column has column index one, so the source array has two columns. Lean represents its row and column ranges by finite index types and its seven possible entries by Fin seven.",
+      "dependencies": "The domain uses finite function spaces, a subtype, and the integer cast of cardinality from Lean and Mathlib.",
+      "hypotheses": "The array size and entry range are built into the finite function type, and the following predicate restricts the count to arrays satisfying the local condition.",
+      "nonvacuity": "The initial value in the source table is one hundred twelve. The first admissible recurrence index therefore refers to a populated count.",
+      "quantifiers": "The count is defined as a function of the row index. The enclosing universal claim tests it at all indices at least seven and uses only positive arguments.",
+      "scope_and_credit": "The dimensions and alphabet specialize the general array definition in the name of the OEIS entry attributed to R. H. Hardin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest positive row index gives one adjacent pair. In general the final pair uses the penultimate and last rows of the array.",
+      "clause": "adjacent-diagonal-condition",
+      "conclusion": "An indexed array contributes to the count precisely when all of its contiguous squares satisfy the diagonal condition.",
+      "definitions": "The same finite index gives its row and its successor. The two sums use opposite corners of that square, and the absolute value measures their integer difference.",
+      "dependencies": "The finite successor maps express adjacency, and integer casts followed by integer absolute value preserve both possible signs of the difference.",
+      "hypotheses": "The entries belong to the seven-element alphabet. The legality test requires the absolute difference to equal seven for each row pair.",
+      "nonvacuity": "The two-row array whose rows are zero then six and one then zero has absolute diagonal difference seven, so it satisfies the condition.",
+      "quantifiers": "Every value of the finite index for a row pair is checked. With exactly two columns, this ranges over every contiguous square.",
+      "scope_and_credit": "This is the local condition in Hardin’s OEIS array definition applied at the fixed width of the first column.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest positive index, the four indexed positions of the unique square are distinct positions in the array.",
+      "clause": "indexed-count",
+      "conclusion": "The subtype cardinality counts each legal indexed array once and retains separate assignments whenever their values differ at a position.",
+      "definitions": "Equality of arrays is equality of their positionwise assignments, as represented by functions on the two finite index types.",
+      "dependencies": "The cardinality operates directly on the legal finite function subtype and uses equality of functions.",
+      "hypotheses": "The subtype contains those labelled assignments satisfying the diagonal difference condition on every adjacent row pair.",
+      "nonvacuity": "The first table entry counts one hundred twelve arrays of size two by two, illustrating the prescribed literal indexed count.",
+      "quantifiers": "Each admissible assignment to every labelled row and column position is represented by a single element of the finite subtype.",
+      "scope_and_credit": "The source counts literal individual arrays in Hardin’s table, with row and column positions supplied by their dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The allowed recurrence begins at index seven. Its final lag is then one and its negative coefficient still acts in the integers.",
+      "clause": "integer-equality",
+      "conclusion": "The minus sign on the middle coefficient denotes ordinary integer subtraction between signed terms.",
+      "definitions": "The array count is a natural cardinality cast to the integers before multiplication or subtraction in the recurrence.",
+      "dependencies": "Integer arithmetic supplies signed subtraction and the standard cast from a natural cardinality supplies the count values.",
+      "hypotheses": "The lower bound on the index ensures that each backward shift remains positive. The count values retain their integer type at each shift.",
+      "nonvacuity": "The positive first-column entries supply genuine integer count values to which the signed equality applies.",
+      "quantifiers": "For every admissible natural index, all four counts in the displayed equality are evaluated as integers.",
+      "scope_and_credit": "Hardin’s first-column formula has an explicit negative middle term, which the formalization interprets in the integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index seven the three lagged indices are five, three and one. For any later index the corresponding natural subtractions produce the same indices as integer subtraction.",
+      "clause": "first-column-recurrence",
+      "conclusion": "The left side is the current count. The right side uses the second, fourth and sixth prior counts with the three stated signed coefficients.",
+      "definitions": "Each value in the equality uses the very same function counting legal two-column arrays, with only the row index shifted.",
+      "dependencies": "The equality depends only on the frozen definition of the count, natural index arithmetic, and signed integer arithmetic.",
+      "hypotheses": "The column index is fixed to one. The source offset is one and a full six-lag window is available from index seven onward.",
+      "nonvacuity": "The bound includes seven and all larger indices, and the table contains the counts for the complete first window.",
+      "quantifiers": "The recurrence is expected at every index at least seven. Natural indices meeting that bound are exactly the integer indices covered by the source formulation.",
+      "scope_and_credit": "Hardin gives this exact identity separately under the empirical formula heading. The target asks for its positive direction for the first column.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "50344bc61dd76e589633c8ee7830a990c8cf717a66b9f8c6b196f6cfd81f7530",
+  "repository": "lean4human/L4H-20261211-204650-2BD7-HardinA235319FirstColumnRecurrence",
+  "reviewer_operation": "site-review-fyBb8A6mUBq9XLTtXDuCVTT0ID0mJ8CDT__AKMIZOBY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The name, offset, opening table and first-column formula of Hardin’s OEIS entry together fix the count, the local constraint, the usable indices and the entire signed equality. The audited clauses account for these parts and for the integer interpretation of the recurrence. The source marks the formula as empirical and states the first-column identity separately.",
+  "source_digest": "cfe92fef5814b24561cb44269fda4d19c06619ecabd76a61ed88ec8d66d79d6c",
+  "target_id": "proposition"
+}
