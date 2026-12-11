@@ -24,6 +24,30 @@
           "value": "确定恰有两列的恒应力数组计数满足的六阶递推式。"
         }
       },
+      "review": {
+        "boundary_cases": "The source table starts at one. The first target index is seven, so the smallest lagged index is one and each subtraction of a lag on the natural index is exact.",
+        "correspondence": {
+          "conclusion": "The signed integer equality uses the second, fourth, and sixth backward shifts with coefficients twenty-eight, negative two hundred fifty-two, and seven hundred twenty.",
+          "correspondence": "The first column of the source table fixes its column index to one, giving exactly two columns in the source array definition and the Lean function domain.",
+          "definitions": "An array assigns an entry from zero through six to each row and column position. Its count uses the absolute diagonal-sum condition on every adjacent-row block.",
+          "hypotheses": "The definition applies at each positive row index. The recurrence is asked at every index at least seven so all three lagged arguments are positive.",
+          "reviewer": "site-review-fyBb8A6mUBq9XLTtXDuCVTT0ID0mJ8CDT__AKMIZOBY",
+          "scope": "The registered proposition asks whether the separate empirical first-column identity holds universally. The eighteenth-order identities for all rows and columns have their own source statement.",
+          "source_statement": "Hardin gives the sixth-order recurrence as the first-column entry under the empirical formula heading in OEIS A235319."
+        },
+        "dependencies": "The proposition builds the count directly from functions on finite index sets, the local condition, and integer arithmetic supplied by Mathlib.",
+        "domains": "Lean indexes rows, columns, entries and adjacent row pairs by finite types and casts the finite count to the integers for the signed recurrence.",
+        "evidence": {
+          "audit_sha256": "705ae33a17c7e1d4cd427952790a09214c707ef869debf40738df42595b47451",
+          "owner_pull_request": 1,
+          "proposal_sha256": "50344bc61dd76e589633c8ee7830a990c8cf717a66b9f8c6b196f6cfd81f7530"
+        },
+        "nonvacuity": "The bound admits the index seven, and the source table displays positive counts starting at one, with one hundred twelve arrays at its first index.",
+        "preparer": "site-publication-4f2d8e4b61f0da4347b78f0b4e94f1363b5cd5a5",
+        "reviewer": "site-review-fyBb8A6mUBq9XLTtXDuCVTT0ID0mJ8CDT__AKMIZOBY",
+        "source_sha256": "cfe92fef5814b24561cb44269fda4d19c06619ecabd76a61ed88ec8d66d79d6c",
+        "target_digest": "3e58c31d4818db1c61ff1afaf0edbbd8cc4adc45bf9e30bd95077868cc7c1436"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "4f2d8e4b61f0da4347b78f0b4e94f1363b5cd5a5",
         "sha256": "cfe92fef5814b24561cb44269fda4d19c06619ecabd76a61ed88ec8d66d79d6c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3e58c31d4818db1c61ff1afaf0edbbd8cc4adc45bf9e30bd95077868cc7c1436"
     }
   }
