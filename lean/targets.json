@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-204650-2BD7-HardinA235319FirstColumnRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ be the number of $(n+1)\\times 2$ arrays with entries in $\\{0,1,\\ldots,6\\}$ such that the absolute difference between the two diagonal sums in every contiguous $2\\times 2$ block is $7$.\n\nDoes the recurrence\n$$\na(n)=28a(n-2)-252a(n-4)+720a(n-6)\n$$\nhold for every integer $n\\ge 7$?",
+          "title": "Hardin’s sixth-order recurrence conjecture for the first column of OEIS A235319",
+          "value": "Establishes a sixth-order recurrence for the exact counts of constant-stress arrays with two columns."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $(n+1)\\times 2$ 数组的个数。数组元素取自 $\\{0,1,\\ldots,6\\}$，每个连续的 $2\\times 2$ 子块的两条对角线元素和之差的绝对值均为 $7$。\n\n问对每个整数 $n\\ge 7$，下列递推式是否成立？\n$$\na(n)=28a(n-2)-252a(n-4)+720a(n-6)\n$$",
+          "title": "哈丁关于 OEIS A235319 首列的六阶递推猜想",
+          "value": "确定恰有两列的恒应力数组计数满足的六阶递推式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A235319, first-column entry in the Formula section. The entry name specifies the arrays and the Offset section gives the indexing.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin recorded the empirical first-column recurrence in the On-Line Encyclopedia of Integer Sequences.",
+        "revision": "4f2d8e4b61f0da4347b78f0b4e94f1363b5cd5a5",
+        "sha256": "cfe92fef5814b24561cb44269fda4d19c06619ecabd76a61ed88ec8d66d79d6c"
+      },
+      "state": "preparing",
+      "target_digest": "3e58c31d4818db1c61ff1afaf0edbbd8cc4adc45bf9e30bd95077868cc7c1436"
+    }
+  }
 }
